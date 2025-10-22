@@ -1,14 +1,15 @@
 "use client";
 
+import { ChevronDown, Pencil, Plus, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
+  DropdownMenuCheckboxItem,
   DropdownMenuContent,
   DropdownMenuItem,
+  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { Checkbox } from "@/components/ui/checkbox";
-import { Edit, ChevronDown, Plus } from "lucide-react";
 import { Persona } from "@/types";
 
 interface TargetAudienceDropdownProps {
@@ -24,24 +25,22 @@ export default function TargetAudienceDropdown({
   onToggle,
   onPersonaEdit,
 }: TargetAudienceDropdownProps) {
-  const isSelected = (persona: Persona) => selectedIds.includes(persona.id);
-
-  const selectedCount = personas.filter(isSelected).length;
+  const selected = personas.filter((p) => selectedIds.includes(p.id));
 
   return (
     <div className="space-y-4">
-      <DropdownMenu>
+      {/* Non-modal so the persona dialog can take focus straight after a
+          menu item opens it. */}
+      <DropdownMenu modal={false}>
         <DropdownMenuTrigger asChild>
           <Button
             variant="outline"
-            className="w-full justify-between gap-2 text-gray-700 border-gray-300 h-12 cursor-pointer"
+            className="h-12 w-full cursor-pointer justify-between gap-2 border-input bg-white text-ink"
           >
-            {selectedCount > 0
-              ? `${selectedCount} audience${
-                  selectedCount > 1 ? "s" : ""
-                } selected`
-              : "Select Target Audience"}
-            <ChevronDown className="h-4 w-4" />
+            {selected.length > 0
+              ? `${selected.length} audience${selected.length > 1 ? "s" : ""} selected`
+              : "Select target audience"}
+            <ChevronDown aria-hidden="true" />
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent
@@ -50,68 +49,65 @@ export default function TargetAudienceDropdown({
           sideOffset={4}
         >
           <DropdownMenuItem
-            onClick={() => onPersonaEdit(null)}
-            className="flex items-center gap-2  font-medium"
+            onSelect={() => onPersonaEdit(null)}
+            className="font-medium"
           >
-            <Plus className="h-4 w-4" />
+            <Plus aria-hidden="true" />
             Create New Audience
           </DropdownMenuItem>
-          <div className="border-t border-gray-200 my-2"></div>
+          <DropdownMenuSeparator />
+          {personas.length === 0 && (
+            <p className="px-2 py-1.5 text-sm text-muted-foreground">
+              No audiences yet.
+            </p>
+          )}
           {personas.map((persona) => (
-            <div
-              key={persona.id}
-              className="flex items-center justify-between px-3 py-2 hover:bg-gray-50"
-            >
-              <div className="flex items-center gap-3">
-                <Checkbox
-                  id={persona.id}
-                  checked={isSelected(persona)}
-                  onCheckedChange={() => onToggle(persona.id)}
-                />
-                <label
-                  htmlFor={persona.id}
-                  className="text-sm font-medium text-gray-900 cursor-pointer"
-                >
-                  {persona.name}
-                </label>
-              </div>
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={() => onPersonaEdit(persona)}
-                className="h-6 w-6 p-0 text-gray-400 hover:text-gray-600 cursor-pointer"
+            <div key={persona.id} className="flex items-center gap-1">
+              <DropdownMenuCheckboxItem
+                className="flex-1"
+                checked={selectedIds.includes(persona.id)}
+                // Keep the menu open so several audiences can be ticked.
+                onSelect={(event) => event.preventDefault()}
+                onCheckedChange={() => onToggle(persona.id)}
               >
-                <Edit className="h-3 w-3" />
-              </Button>
+                {persona.name}
+              </DropdownMenuCheckboxItem>
+              <DropdownMenuItem
+                onSelect={() => onPersonaEdit(persona)}
+                className="cursor-pointer justify-center px-2"
+                aria-label={`Edit ${persona.name}`}
+              >
+                <Pencil aria-hidden="true" />
+              </DropdownMenuItem>
             </div>
           ))}
         </DropdownMenuContent>
       </DropdownMenu>
 
-      {/* Selected Audiences Display */}
-      {selectedCount > 0 && (
-        <div className="space-y-2">
-          <div className="flex flex-wrap gap-2">
-            {personas
-              .filter(isSelected)
-              .map((persona) => (
-                <div
-                  key={persona.id}
-                  className="flex items-center gap-2 bg-blue-50 text-blue-700 px-3 py-1 rounded-full text-sm"
-                >
-                  {persona.name}
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    onClick={() => onToggle(persona.id)}
-                    className="h-4 w-4 p-0 text-blue-500 hover:text-blue-700 cursor-pointer"
-                  >
-                    ×
-                  </Button>
-                </div>
-              ))}
-          </div>
-        </div>
+      {selected.length === 0 ? (
+        <p className="text-sm text-muted-foreground">
+          No audience selected yet. Pick one or more, or create your own.
+        </p>
+      ) : (
+        <ul className="flex flex-wrap gap-2" aria-label="Selected audiences">
+          {selected.map((persona) => (
+            <li
+              key={persona.id}
+              className="flex items-center gap-1 rounded-full bg-ink/5 py-1 pl-3 pr-1 text-sm text-ink"
+            >
+              {persona.name}
+              <Button
+                variant="ghost"
+                size="icon-sm"
+                onClick={() => onToggle(persona.id)}
+                className="size-6 cursor-pointer rounded-full text-ink-soft"
+                aria-label={`Unselect ${persona.name}`}
+              >
+                <X aria-hidden="true" />
+              </Button>
+            </li>
+          ))}
+        </ul>
       )}
     </div>
   );

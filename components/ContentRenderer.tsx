@@ -61,14 +61,14 @@ export default function ContentRenderer({
   if (summary) {
     return (
       <div className="space-y-4">
-        <Card className="border border-gray-200 bg-gray-50">
-          <CardHeader className="py-2">
-            <CardTitle className="text-lg font-semibold text-gray-900">
+        <Card className="border-sand">
+          <CardHeader>
+            <CardTitle className="text-lg font-semibold text-ink">
               {summary.title}
             </CardTitle>
           </CardHeader>
-          <CardContent className="pt-2">
-            <p className="text-gray-700 leading-relaxed text-sm">
+          <CardContent>
+            <p className="text-ink-soft leading-relaxed text-sm">
               {summary.body}
             </p>
           </CardContent>
@@ -82,36 +82,36 @@ export default function ContentRenderer({
     case "strategy-selection":
       return (
         <div className="space-y-4">
-          <Card className="border border-gray-200 bg-gray-50">
-            <CardHeader className="py-2">
-              <CardTitle className="text-lg font-semibold text-gray-900">
+          <Card className="border-sand">
+            <CardHeader>
+              <CardTitle className="text-lg font-semibold text-ink">
                 AI-Generated Strategy Recommendations
               </CardTitle>
             </CardHeader>
-            <CardContent className="pt-2">
+            <CardContent>
               <div className="space-y-3">
-                <div className="p-4 border border-blue-200 bg-blue-50 rounded-lg">
-                  <h4 className="font-semibold text-blue-900 mb-2">
+                <div className="p-4 border border-ember/30 bg-ember-soft rounded-lg">
+                  <h4 className="font-semibold text-ink mb-2">
                     Cultural Authenticity Strategy
                   </h4>
-                  <p className="text-blue-800 text-sm">
+                  <p className="text-ink-soft text-sm">
                     Position your brand as the perfect harmony between tradition
                     and innovation...
                   </p>
                 </div>
-                <div className="p-4 border border-gray-200 bg-gray-50 rounded-lg">
-                  <h4 className="font-semibold text-gray-900 mb-2">
+                <div className="p-4 border-sand rounded-lg">
+                  <h4 className="font-semibold text-ink mb-2">
                     Digital-First Approach
                   </h4>
-                  <p className="text-gray-700 text-sm">
+                  <p className="text-ink-soft text-sm">
                     Leverage digital platforms to reach tech-savvy audiences...
                   </p>
                 </div>
-                <div className="p-4 border border-gray-200 bg-gray-50 rounded-lg">
-                  <h4 className="font-semibold text-gray-900 mb-2">
+                <div className="p-4 border-sand rounded-lg">
+                  <h4 className="font-semibold text-ink mb-2">
                     Community-Driven Growth
                   </h4>
-                  <p className="text-gray-700 text-sm">
+                  <p className="text-ink-soft text-sm">
                     Build authentic connections through community engagement...
                   </p>
                 </div>
@@ -125,23 +125,23 @@ export default function ContentRenderer({
       return (
         <div className="space-y-6">
           {/* Primary Objectives */}
-          <Card className="border border-gray-200 bg-gray-50">
-            <CardHeader className="pb-3">
-              <CardTitle className="text-lg font-semibold text-gray-900">
+          <Card className="border-sand">
+            <CardHeader>
+              <CardTitle className="text-lg font-semibold text-ink">
                 Primary Objectives
               </CardTitle>
             </CardHeader>
-            <CardContent className="pt-0">
+            <CardContent>
               <div className="space-y-4">
                 <div className="flex items-start gap-3">
-                  <div className="w-6 h-6 rounded-full bg-green-100 flex items-center justify-center shrink-0 mt-1">
-                    <span className="text-green-600 text-sm font-bold">1</span>
+                  <div className="w-6 h-6 rounded-full bg-moss/10 flex items-center justify-center shrink-0 mt-1">
+                    <span className="text-moss text-sm font-bold">1</span>
                   </div>
                   <div>
-                    <h4 className="font-semibold text-gray-900 mb-1">
+                    <h4 className="font-semibold text-ink mb-1">
                       Increase Brand Awareness
                     </h4>
-                    <p className="text-gray-700 text-sm">
+                    <p className="text-ink-soft text-sm">
                       Achieve 40% increase in brand recognition among target
                       audience within 6 months through strategic content
                       marketing and digital advertising.
@@ -149,28 +149,28 @@ export default function ContentRenderer({
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
-                  <div className="w-6 h-6 rounded-full bg-green-100 flex items-center justify-center shrink-0 mt-1">
-                    <span className="text-green-600 text-sm font-bold">2</span>
+                  <div className="w-6 h-6 rounded-full bg-moss/10 flex items-center justify-center shrink-0 mt-1">
+                    <span className="text-moss text-sm font-bold">2</span>
                   </div>
                   <div>
-                    <h4 className="font-semibold text-gray-900 mb-1">
+                    <h4 className="font-semibold text-ink mb-1">
                       Drive Lead Generation
                     </h4>
-                    <p className="text-gray-700 text-sm">
+                    <p className="text-ink-soft text-sm">
                       Generate 500 qualified leads per month through targeted
                       campaigns and conversion-optimized landing pages.
                     </p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
-                  <div className="w-6 h-6 rounded-full bg-green-100 flex items-center justify-center shrink-0 mt-1">
-                    <span className="text-green-600 text-sm font-bold">3</span>
+                  <div className="w-6 h-6 rounded-full bg-moss/10 flex items-center justify-center shrink-0 mt-1">
+                    <span className="text-moss text-sm font-bold">3</span>
                   </div>
                   <div>
-                    <h4 className="font-semibold text-gray-900 mb-1">
+                    <h4 className="font-semibold text-ink mb-1">
                       Improve Market Position
                     </h4>
-                    <p className="text-gray-700 text-sm">
+                    <p className="text-ink-soft text-sm">
                       Establish thought leadership in AI automation space and
                       differentiate from competitors through unique value
                       proposition.
@@ -182,44 +182,44 @@ export default function ContentRenderer({
           </Card>
 
           {/* Success Metrics */}
-          <Card className="border border-gray-200 bg-gray-50">
-            <CardHeader className="pb-3">
-              <CardTitle className="text-lg font-semibold text-gray-900">
+          <Card className="border-sand">
+            <CardHeader>
+              <CardTitle className="text-lg font-semibold text-ink">
                 Success Metrics
               </CardTitle>
             </CardHeader>
-            <CardContent className="pt-0">
+            <CardContent>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 <div className="space-y-2">
-                  <h4 className="font-medium text-gray-900">Brand Awareness</h4>
-                  <ul className="text-sm text-gray-700 space-y-1">
-                    <li>• Brand recall: 40% increase</li>
-                    <li>• Social media mentions: +60%</li>
-                    <li>• Website traffic: +50%</li>
+                  <h4 className="font-medium text-ink">Brand Awareness</h4>
+                  <ul className="list-disc space-y-1 pl-5 text-sm text-ink-soft marker:text-ember">
+                    <li>Brand recall: 40% increase</li>
+                    <li>Social media mentions: +60%</li>
+                    <li>Website traffic: +50%</li>
                   </ul>
                 </div>
                 <div className="space-y-2">
-                  <h4 className="font-medium text-gray-900">Lead Generation</h4>
-                  <ul className="text-sm text-gray-700 space-y-1">
-                    <li>• Qualified leads: 500/month</li>
-                    <li>• Conversion rate: 15%</li>
-                    <li>• Cost per lead: &lt;$50</li>
+                  <h4 className="font-medium text-ink">Lead Generation</h4>
+                  <ul className="list-disc space-y-1 pl-5 text-sm text-ink-soft marker:text-ember">
+                    <li>Qualified leads: 500/month</li>
+                    <li>Conversion rate: 15%</li>
+                    <li>Cost per lead: &lt;$50</li>
                   </ul>
                 </div>
                 <div className="space-y-2">
-                  <h4 className="font-medium text-gray-900">Engagement</h4>
-                  <ul className="text-sm text-gray-700 space-y-1">
-                    <li>• Email open rate: 25%</li>
-                    <li>• Content engagement: +80%</li>
-                    <li>• Demo requests: 100/month</li>
+                  <h4 className="font-medium text-ink">Engagement</h4>
+                  <ul className="list-disc space-y-1 pl-5 text-sm text-ink-soft marker:text-ember">
+                    <li>Email open rate: 25%</li>
+                    <li>Content engagement: +80%</li>
+                    <li>Demo requests: 100/month</li>
                   </ul>
                 </div>
                 <div className="space-y-2">
-                  <h4 className="font-medium text-gray-900">Revenue Impact</h4>
-                  <ul className="text-sm text-gray-700 space-y-1">
-                    <li>• Pipeline value: $2M+</li>
-                    <li>• Sales cycle: -20%</li>
-                    <li>• Customer acquisition cost: -30%</li>
+                  <h4 className="font-medium text-ink">Revenue Impact</h4>
+                  <ul className="list-disc space-y-1 pl-5 text-sm text-ink-soft marker:text-ember">
+                    <li>Pipeline value: $2M+</li>
+                    <li>Sales cycle: -20%</li>
+                    <li>Customer acquisition cost: -30%</li>
                   </ul>
                 </div>
               </div>
@@ -227,43 +227,43 @@ export default function ContentRenderer({
           </Card>
 
           {/* Key Performance Indicators */}
-          <Card className="border border-gray-200 bg-gray-50">
-            <CardHeader className="py-2">
-              <CardTitle className="text-lg font-semibold text-gray-900">
+          <Card className="border-sand">
+            <CardHeader>
+              <CardTitle className="text-lg font-semibold text-ink">
                 Key Performance Indicators (KPIs)
               </CardTitle>
             </CardHeader>
-            <CardContent className="pt-2">
+            <CardContent>
               <div className="space-y-3">
-                <div className="flex justify-between items-center py-2 border-b border-gray-100">
-                  <span className="font-medium text-gray-900">
+                <div className="flex justify-between items-center py-2 border-b border-sand/70">
+                  <span className="font-medium text-ink">
                     Website Traffic Growth
                   </span>
-                  <span className="text-blue-600 font-semibold">+50%</span>
+                  <span className="text-ember font-semibold">+50%</span>
                 </div>
-                <div className="flex justify-between items-center py-2 border-b border-gray-100">
-                  <span className="font-medium text-gray-900">
+                <div className="flex justify-between items-center py-2 border-b border-sand/70">
+                  <span className="font-medium text-ink">
                     Lead Conversion Rate
                   </span>
-                  <span className="text-blue-600 font-semibold">15%</span>
+                  <span className="text-ember font-semibold">15%</span>
                 </div>
-                <div className="flex justify-between items-center py-2 border-b border-gray-100">
-                  <span className="font-medium text-gray-900">
+                <div className="flex justify-between items-center py-2 border-b border-sand/70">
+                  <span className="font-medium text-ink">
                     Social Media Engagement
                   </span>
-                  <span className="text-blue-600 font-semibold">+80%</span>
+                  <span className="text-ember font-semibold">+80%</span>
                 </div>
-                <div className="flex justify-between items-center py-2 border-b border-gray-100">
-                  <span className="font-medium text-gray-900">
+                <div className="flex justify-between items-center py-2 border-b border-sand/70">
+                  <span className="font-medium text-ink">
                     Email Open Rate
                   </span>
-                  <span className="text-blue-600 font-semibold">25%</span>
+                  <span className="text-ember font-semibold">25%</span>
                 </div>
                 <div className="flex justify-between items-center py-2">
-                  <span className="font-medium text-gray-900">
+                  <span className="font-medium text-ink">
                     Cost Per Acquisition
                   </span>
-                  <span className="text-blue-600 font-semibold">$45</span>
+                  <span className="text-ember font-semibold">$45</span>
                 </div>
               </div>
             </CardContent>
@@ -275,14 +275,14 @@ export default function ContentRenderer({
       return (
         <div className="space-y-4">
           {/* Market & Product Background */}
-          <Card className="border border-gray-200 bg-gray-50">
-            <CardHeader className="py-2">
-              <CardTitle className="text-lg font-semibold text-gray-900">
+          <Card className="border-sand">
+            <CardHeader>
+              <CardTitle className="text-lg font-semibold text-ink">
                 Market & Product Background
               </CardTitle>
             </CardHeader>
-            <CardContent className="pt-2">
-              <p className="text-gray-700 leading-relaxed text-sm">
+            <CardContent>
+              <p className="text-ink-soft leading-relaxed text-sm">
                 The AI workflow automation market is experiencing rapid growth,
                 with a projected CAGR of 23.5% through 2028. Key drivers include
                 digital transformation initiatives, remote work trends, and
@@ -294,14 +294,14 @@ export default function ContentRenderer({
           </Card>
 
           {/* Competitors */}
-          <Card className="border border-gray-200 bg-gray-50">
-            <CardHeader className="py-2">
-              <CardTitle className="text-lg font-semibold text-gray-900">
+          <Card className="border-sand">
+            <CardHeader>
+              <CardTitle className="text-lg font-semibold text-ink">
                 Competitors
               </CardTitle>
             </CardHeader>
-            <CardContent className="pt-2">
-              <p className="text-gray-700 leading-relaxed text-sm">
+            <CardContent>
+              <p className="text-ink-soft leading-relaxed text-sm">
                 <strong>UiPath:</strong> Market leader with 30% market share,
                 strong enterprise focus, complex implementation.
                 <br />
@@ -318,13 +318,13 @@ export default function ContentRenderer({
           </Card>
 
           {/* Target Audience */}
-          <Card className="border border-gray-200 bg-gray-50">
-            <CardHeader className="py-2">
-              <CardTitle className="text-lg font-semibold text-gray-900">
+          <Card className="border-sand">
+            <CardHeader>
+              <CardTitle className="text-lg font-semibold text-ink">
                 Target Audience
               </CardTitle>
             </CardHeader>
-            <CardContent className="pt-2">
+            <CardContent>
               <TargetAudienceDropdown
                 personas={personas}
                 selectedIds={selectedPersonaIds}
@@ -335,14 +335,14 @@ export default function ContentRenderer({
           </Card>
 
           {/* Previous Campaigns & Learnings */}
-          <Card className="border border-gray-200 bg-gray-50">
-            <CardHeader className="pb-3">
-              <CardTitle className="text-lg font-semibold text-gray-900">
+          <Card className="border-sand">
+            <CardHeader>
+              <CardTitle className="text-lg font-semibold text-ink">
                 Previous Campaigns & Learnings
               </CardTitle>
             </CardHeader>
-            <CardContent className="pt-0">
-              <p className="text-gray-700 leading-relaxed text-sm">
+            <CardContent>
+              <p className="text-ink-soft leading-relaxed text-sm">
                 <strong>Q3 2023 Campaign:</strong> &quot;Automate in 30
                 Days&quot; - Generated 15% increase in trial signups but low
                 conversion due to complexity messaging.
@@ -361,14 +361,14 @@ export default function ContentRenderer({
       return (
         <div className="space-y-2">
           {/* Client Details */}
-          <Card className="border border-gray-200 bg-gray-50">
-            <CardHeader className="">
-              <CardTitle className="text-lg font-semibold text-gray-900">
+          <Card className="border-sand">
+            <CardHeader>
+              <CardTitle className="text-lg font-semibold text-ink">
                 Client Details
               </CardTitle>
             </CardHeader>
-            <CardContent className="pt-0">
-              <p className="text-gray-700 leading-relaxed text-sm">
+            <CardContent>
+              <p className="text-ink-soft leading-relaxed text-sm">
                 TechNova Inc. - a global SaaS company specializing in AI-driven
                 business solutions. Founded in 2018, they have grown to serve
                 over 10,000 enterprise clients worldwide. Their mission is to
@@ -379,14 +379,14 @@ export default function ContentRenderer({
           </Card>
 
           {/* Product/Service */}
-          <Card className="border border-gray-200 bg-gray-50">
-            <CardHeader className="">
-              <CardTitle className="text-lg font-semibold text-gray-900">
+          <Card className="border-sand">
+            <CardHeader>
+              <CardTitle className="text-lg font-semibold text-ink">
                 Product/Service
               </CardTitle>
             </CardHeader>
-            <CardContent className="pt-0">
-              <p className="text-gray-700 leading-relaxed text-sm">
+            <CardContent>
+              <p className="text-ink-soft leading-relaxed text-sm">
                 The focus of this campaign is NovaFlow, TechNova&apos;s new
                 AI-powered workflow automation product. NovaFlow helps
                 businesses streamline their operations by automatically
@@ -399,14 +399,14 @@ export default function ContentRenderer({
           </Card>
 
           {/* Mandatory Requirements */}
-          <Card className="border border-gray-200 bg-gray-50">
-            <CardHeader className="">
-              <CardTitle className="text-lg font-semibold text-gray-900">
+          <Card className="border-sand">
+            <CardHeader>
+              <CardTitle className="text-lg font-semibold text-ink">
                 Mandatory Requirements
               </CardTitle>
             </CardHeader>
-            <CardContent className="pt-0">
-              <p className="text-gray-700 leading-relaxed text-sm">
+            <CardContent>
+              <p className="text-ink-soft leading-relaxed text-sm">
                 All materials must include TechNova&apos;s official logo and
                 tagline &quot;Intelligence Simplified&quot;. Campaign must align
                 with brand palette (navy blue #1e3a8a, teal #0d9488, white).

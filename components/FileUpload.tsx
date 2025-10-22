@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useId, useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -10,6 +10,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Upload, X } from "lucide-react";
+import { cn } from "@/lib/utils";
 import { ACCEPT_ATTRIBUTE, checkFiles, fileKey, mergeFiles } from "@/lib/files";
 
 interface FileUploadProps {
@@ -22,7 +23,8 @@ export default function FileUpload({
   uploadedFiles,
 }: FileUploadProps) {
   const [uploadError, setUploadError] = useState("");
-  const fileInputRef = useRef<HTMLInputElement>(null);
+  const [isDragging, setIsDragging] = useState(false);
+  const inputId = useId();
 
   const addFiles = (files: FileList | null) => {
     if (!files || files.length === 0) return;
@@ -39,80 +41,99 @@ export default function FileUpload({
     event.target.value = "";
   };
 
-  const handleDrop = (event: React.DragEvent<HTMLDivElement>) => {
+  const handleDrop = (event: React.DragEvent<HTMLLabelElement>) => {
     event.preventDefault();
+    setIsDragging(false);
     addFiles(event.dataTransfer.files);
   };
 
-  const handleDragOver = (event: React.DragEvent<HTMLDivElement>) => {
-    event.preventDefault();
-  };
-
-  const removeFile = (index: number) => {
-    const newFiles = uploadedFiles.filter((_, i) => i !== index);
-    onFilesChange(newFiles);
+  const removeFile = (file: File) => {
+    onFilesChange(uploadedFiles.filter((f) => f !== file));
   };
 
   return (
-    <Card className="border border-gray-200">
+    <Card className="border-sand">
       <CardHeader className="pb-3">
-        <CardTitle className="text-lg font-semibold text-gray-900">
+        <CardTitle className="text-lg font-semibold text-ink">
           Available Assets & Resources
         </CardTitle>
-        <CardDescription className="text-sm text-gray-600">
-          Add all relevant documents such as logos, images, research, or
+        <CardDescription className="text-sm">
+          Add relevant documents such as brand guidelines, research or
           references.
         </CardDescription>
       </CardHeader>
-      <CardContent className="pt-0">
-        <div
-          className="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center hover:border-gray-400 transition-colors cursor-pointer"
+      <CardContent className="space-y-4 pt-0">
+        <label
+          htmlFor={inputId}
           onDrop={handleDrop}
-          onDragOver={handleDragOver}
-          onClick={() => fileInputRef.current?.click()}
+          onDragOver={(event) => {
+            event.preventDefault();
+            setIsDragging(true);
+          }}
+          onDragLeave={() => setIsDragging(false)}
+          className={cn(
+            "block cursor-pointer rounded-lg border-2 border-dashed p-6 text-center transition-colors focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-ring sm:p-8",
+            isDragging
+              ? "border-ember bg-ember-soft"
+              : "border-input hover:border-ink-soft"
+          )}
         >
           <input
-            ref={fileInputRef}
+            id={inputId}
             type="file"
             multiple
             accept={ACCEPT_ATTRIBUTE}
             onChange={handleFileUpload}
-            className="hidden"
+            aria-describedby={`${inputId}-hint`}
+            className="sr-only"
           />
-          <Upload className="h-12 w-12 text-gray-400 mx-auto mb-4" />
-          <p className="text-gray-600 font-medium mb-2 text-sm">
-            Click to upload your file or drag & drop here
-          </p>
-          <p className="text-xs text-gray-500">
-            Supported file PDF, XLSX, WORD and maximum size 5MB
-          </p>
-          {uploadError && (
-            <p className="text-red-500 text-xs mt-2">{uploadError}</p>
-          )}
-        </div>
+          <Upload
+            className="mx-auto mb-3 h-10 w-10 text-ink-soft"
+            aria-hidden="true"
+          />
+          <span className="mb-1 block text-sm font-medium text-ink">
+            Click to upload or drag and drop files here
+          </span>
+          <span
+            id={`${inputId}-hint`}
+            className="block text-xs text-muted-foreground"
+          >
+            PDF, XLSX or Word, up to 5 MB each
+          </span>
+        </label>
 
-        {/* Uploaded Files */}
-        {uploadedFiles.length > 0 && (
-          <div className=" space-y-2">
-            <h4 className="text-sm font-medium text-gray-900">
-              Uploaded Files:
-            </h4>
-            {uploadedFiles.map((file, index) => (
-              <div
-                key={fileKey(file)}
-                className="flex items-center justify-between bg-gray-50 p-2 rounded"
-              >
-                <span className="text-sm text-gray-700">{file.name}</span>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => removeFile(index)}
-                  className="h-6 w-6 p-0 text-red-500 hover:text-red-700 cursor-pointer"
+        {uploadError && (
+          <p role="alert" className="text-sm text-destructive">
+            {uploadError}
+          </p>
+        )}
+
+        {uploadedFiles.length === 0 ? (
+          <p className="text-sm text-muted-foreground">No files added yet.</p>
+        ) : (
+          <div className="space-y-2">
+            <h4 className="text-sm font-medium text-ink">Uploaded files</h4>
+            <ul className="space-y-2">
+              {uploadedFiles.map((file) => (
+                <li
+                  key={fileKey(file)}
+                  className="flex items-center justify-between gap-2 rounded-md bg-accent px-3 py-2"
                 >
-                  <X className="h-4 w-4" />
-                </Button>
-              </div>
-            ))}
+                  <span className="min-w-0 truncate text-sm text-ink">
+                    {file.name}
+                  </span>
+                  <Button
+                    variant="ghost"
+                    size="icon-sm"
+                    onClick={() => removeFile(file)}
+                    className="cursor-pointer text-destructive hover:text-destructive"
+                    aria-label={`Remove ${file.name}`}
+                  >
+                    <X aria-hidden="true" />
+                  </Button>
+                </li>
+              ))}
+            </ul>
           </div>
         )}
       </CardContent>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -55,6 +55,7 @@ export default function PersonaDialog({
   );
   const [activeTab, setActiveTab] = useState<"detail" | "chat">("detail");
   const canSave = formData.name.trim() !== "";
+  const uid = useId();
 
   const handleInputChange = (field: keyof Persona, value: string) => {
     setFormData((prev) => ({ ...prev, [field]: value }));
@@ -94,7 +95,7 @@ export default function PersonaDialog({
         if (!open) onClose();
       }}
     >
-      <DialogContent className="w-[98vw] max-w-[98vw]! max-h-[95vh] overflow-y-auto p-8">
+      <DialogContent className="max-h-[95vh] w-[calc(100vw-1.5rem)] max-w-6xl! overflow-y-auto p-5 sm:p-8">
         <DialogHeader>
           <DialogTitle className="text-xl font-semibold">
             {persona ? "Edit Persona" : "Create New Audience"}
@@ -110,10 +111,14 @@ export default function PersonaDialog({
           <div className="space-y-6">
             {/* Demographic */}
             <div>
-              <label className="text-sm font-medium text-gray-900 mb-2 block">
+              <label
+                htmlFor={`${uid}-demographic`}
+                className="mb-2 block text-sm font-medium text-ink"
+              >
                 Demographic
               </label>
               <Textarea
+                id={`${uid}-demographic`}
                 value={formData.demographic}
                 onChange={(e) =>
                   handleInputChange("demographic", e.target.value)
@@ -125,10 +130,14 @@ export default function PersonaDialog({
 
             {/* Lifestyles */}
             <div>
-              <label className="text-sm font-medium text-gray-900 mb-2 block">
+              <label
+                htmlFor={`${uid}-lifestyles`}
+                className="mb-2 block text-sm font-medium text-ink"
+              >
                 Lifestyles
               </label>
               <Textarea
+                id={`${uid}-lifestyles`}
                 value={formData.lifestyles}
                 onChange={(e) =>
                   handleInputChange("lifestyles", e.target.value)
@@ -140,10 +149,14 @@ export default function PersonaDialog({
 
             {/* Behavioral */}
             <div>
-              <label className="text-sm font-medium text-gray-900 mb-2 block">
+              <label
+                htmlFor={`${uid}-behavioral`}
+                className="mb-2 block text-sm font-medium text-ink"
+              >
                 Behavioral
               </label>
               <Textarea
+                id={`${uid}-behavioral`}
                 value={formData.behavioral}
                 onChange={(e) =>
                   handleInputChange("behavioral", e.target.value)
@@ -155,10 +168,14 @@ export default function PersonaDialog({
 
             {/* Psychographic & Attitudinal */}
             <div>
-              <label className="text-sm font-medium text-gray-900 mb-2 block">
+              <label
+                htmlFor={`${uid}-psychographic`}
+                className="mb-2 block text-sm font-medium text-ink"
+              >
                 Psychographic & Attitudinal
               </label>
               <Textarea
+                id={`${uid}-psychographic`}
                 value={formData.psychographic}
                 onChange={(e) =>
                   handleInputChange("psychographic", e.target.value)
@@ -170,10 +187,14 @@ export default function PersonaDialog({
 
             {/* Persona Prompt */}
             <div>
-              <label className="text-sm font-medium text-gray-900 mb-2 block">
+              <label
+                htmlFor={`${uid}-personaPrompt`}
+                className="mb-2 block text-sm font-medium text-ink"
+              >
                 Persona Prompt
               </label>
               <Textarea
+                id={`${uid}-personaPrompt`}
                 value={formData.personaPrompt}
                 onChange={(e) =>
                   handleInputChange("personaPrompt", e.target.value)
@@ -185,10 +206,10 @@ export default function PersonaDialog({
 
             {/* Upload Documents */}
             <div>
-              <label className="text-sm font-medium text-gray-900 mb-2 block">
+              <p className="mb-2 text-sm font-medium text-ink">
                 Upload Documents
-              </label>
-              <p className="text-xs text-gray-500 mb-2">
+              </p>
+              <p className="text-xs text-muted-foreground mb-2">
                 Upload interview notes, audience docs, or research (optional)
               </p>
               <FileUpload
@@ -201,7 +222,7 @@ export default function PersonaDialog({
             {persona?.id && (
               <Button
                 variant="outline"
-                className="text-red-600 border-red-300 cursor-pointer"
+                className="cursor-pointer border-destructive/40 text-destructive hover:text-destructive"
                 onClick={() => onRemove(persona.id)}
               >
                 Remove
@@ -212,31 +233,32 @@ export default function PersonaDialog({
           {/* Right Column - Persona Summary */}
           <div className="space-y-6">
             {/* Tabs */}
-            <div className="flex border-b border-gray-200">
-              <button
-                className={`px-4 py-2 text-sm font-medium ${
-                  activeTab === "detail"
-                    ? "text-blue-600 border-b-2 border-blue-600"
-                    : "text-gray-500"
-                }`}
-                onClick={() => setActiveTab("detail")}
-              >
-                Persona Detail
-              </button>
-              <button
-                className={`px-4 py-2 text-sm font-medium ${
-                  activeTab === "chat"
-                    ? "text-blue-600 border-b-2 border-blue-600"
-                    : "text-gray-500"
-                }`}
-                onClick={() => setActiveTab("chat")}
-              >
-                Live Chat
-              </button>
+            <div role="tablist" className="flex border-b border-sand">
+              {(
+                [
+                  ["detail", "Persona Detail"],
+                  ["chat", "Live Chat"],
+                ] as const
+              ).map(([tab, label]) => (
+                <button
+                  key={tab}
+                  type="button"
+                  role="tab"
+                  aria-selected={activeTab === tab}
+                  onClick={() => setActiveTab(tab)}
+                  className={`-mb-px border-b-2 px-4 py-2 text-sm font-medium focus-visible:outline-2 focus-visible:outline-ring ${
+                    activeTab === tab
+                      ? "border-ember text-ink"
+                      : "border-transparent text-muted-foreground hover:text-ink"
+                  }`}
+                >
+                  {label}
+                </button>
+              ))}
             </div>
 
             {activeTab === "chat" ? (
-              <p className="rounded-lg border border-dashed border-gray-300 p-6 text-center text-sm text-gray-600">
+              <p className="rounded-lg border border-dashed border-input p-6 text-center text-sm text-muted-foreground">
                 Live chat with this persona needs the AI back end, which is not
                 part of this front-end build.
               </p>
@@ -244,20 +266,22 @@ export default function PersonaDialog({
               <>
                 {/* Persona Header */}
                 <div className="text-center">
-                  <div className="w-20 h-20 bg-gray-200 rounded-full mx-auto mb-4 flex items-center justify-center">
-                    <User className="h-8 w-8 text-gray-400" />
+                  <div className="w-20 h-20 bg-sand rounded-full mx-auto mb-4 flex items-center justify-center">
+                    <User className="h-8 w-8 text-muted-foreground" />
                   </div>
                   <Input
-                    value={formData.name}
+                    aria-label="Persona name"
+                      value={formData.name}
                     onChange={(e) => handleInputChange("name", e.target.value)}
                     placeholder="Persona Name"
                     className="text-center text-xl font-semibold border-none shadow-none"
                   />
                   <Textarea
+                    aria-label="Persona quote"
                     value={formData.quote}
                     onChange={(e) => handleInputChange("quote", e.target.value)}
                     placeholder="I thrive on connecting with people and staying ahead of new ideas."
-                    className="text-center text-gray-600 italic border-none shadow-none resize-none"
+                    className="text-center text-muted-foreground italic border-none shadow-none resize-none"
                     rows={2}
                   />
                 </div>
@@ -271,9 +295,10 @@ export default function PersonaDialog({
                   </CardHeader>
                   <CardContent className="space-y-3">
                     <div className="flex items-center gap-3">
-                      <User className="h-4 w-4 text-gray-400" />
+                      <User className="h-4 w-4 text-muted-foreground" />
                       <Input
-                        value={formData.gender}
+                        aria-label="Gender"
+                      value={formData.gender}
                         onChange={(e) =>
                           handleInputChange("gender", e.target.value)
                         }
@@ -282,18 +307,20 @@ export default function PersonaDialog({
                       />
                     </div>
                     <div className="flex items-center gap-3">
-                      <Calendar className="h-4 w-4 text-gray-400" />
+                      <Calendar className="h-4 w-4 text-muted-foreground" />
                       <Input
-                        value={formData.age}
+                        aria-label="Age"
+                      value={formData.age}
                         onChange={(e) => handleInputChange("age", e.target.value)}
                         placeholder="Age"
                         className="border-none shadow-none p-0"
                       />
                     </div>
                     <div className="flex items-center gap-3">
-                      <MapPin className="h-4 w-4 text-gray-400" />
+                      <MapPin className="h-4 w-4 text-muted-foreground" />
                       <Input
-                        value={formData.location}
+                        aria-label="Location"
+                      value={formData.location}
                         onChange={(e) =>
                           handleInputChange("location", e.target.value)
                         }
@@ -302,9 +329,10 @@ export default function PersonaDialog({
                       />
                     </div>
                     <div className="flex items-center gap-3">
-                      <Link className="h-4 w-4 text-gray-400" />
+                      <Link className="h-4 w-4 text-muted-foreground" />
                       <Input
-                        value={formData.relationshipStatus}
+                        aria-label="Relationship status"
+                      value={formData.relationshipStatus}
                         onChange={(e) =>
                           handleInputChange("relationshipStatus", e.target.value)
                         }
@@ -313,18 +341,20 @@ export default function PersonaDialog({
                       />
                     </div>
                     <div className="flex items-center gap-3">
-                      <Briefcase className="h-4 w-4 text-gray-400" />
+                      <Briefcase className="h-4 w-4 text-muted-foreground" />
                       <Input
-                        value={formData.title}
+                        aria-label="Job title"
+                      value={formData.title}
                         onChange={(e) => handleInputChange("title", e.target.value)}
                         placeholder="Title"
                         className="border-none shadow-none p-0"
                       />
                     </div>
                     <div className="flex items-center gap-3">
-                      <BookOpen className="h-4 w-4 text-gray-400" />
+                      <BookOpen className="h-4 w-4 text-muted-foreground" />
                       <Input
-                        value={formData.education}
+                        aria-label="Education"
+                      value={formData.education}
                         onChange={(e) =>
                           handleInputChange("education", e.target.value)
                         }
@@ -337,11 +367,15 @@ export default function PersonaDialog({
 
                 {/* Description */}
                 <div>
-                  <label className="text-sm font-medium text-gray-900 mb-2 block">
-                    Description
-                  </label>
-                  <Textarea
-                    value={formData.description}
+                  <label
+                htmlFor={`${uid}-description`}
+                className="mb-2 block text-sm font-medium text-ink"
+              >
+                Description
+              </label>
+              <Textarea
+                id={`${uid}-description`}
+                value={formData.description}
                     onChange={(e) =>
                       handleInputChange("description", e.target.value)
                     }
@@ -359,16 +393,16 @@ export default function PersonaDialog({
                     </CardTitle>
                   </CardHeader>
                   <CardContent className="space-y-2">
-                    {defaultGoals.map((goal) => (
+                    {defaultGoals.map((goal, index) => (
                       <div key={goal} className="flex items-center space-x-2">
                         <Checkbox
-                          id={goal}
+                          id={`${uid}-goal-${index}`}
                           checked={formData.goals.includes(goal)}
                           onCheckedChange={() => handleGoalToggle(goal)}
                         />
                         <label
-                          htmlFor={goal}
-                          className="text-sm text-gray-700 cursor-pointer"
+                          htmlFor={`${uid}-goal-${index}`}
+                          className="text-sm text-ink-soft cursor-pointer"
                         >
                           {goal}
                         </label>
@@ -386,16 +420,16 @@ export default function PersonaDialog({
                     </CardTitle>
                   </CardHeader>
                   <CardContent className="space-y-2">
-                    {defaultMotivations.map((motivation) => (
+                    {defaultMotivations.map((motivation, index) => (
                       <div key={motivation} className="flex items-center space-x-2">
                         <Checkbox
-                          id={motivation}
+                          id={`${uid}-motivation-${index}`}
                           checked={formData.motivations.includes(motivation)}
                           onCheckedChange={() => handleMotivationToggle(motivation)}
                         />
                         <label
-                          htmlFor={motivation}
-                          className="text-sm text-gray-700 cursor-pointer"
+                          htmlFor={`${uid}-motivation-${index}`}
+                          className="text-sm text-ink-soft cursor-pointer"
                         >
                           {motivation}
                         </label>
