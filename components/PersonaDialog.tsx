@@ -1,10 +1,11 @@
 "use client";
 
-import { useState, useEffect, useMemo } from "react";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
@@ -24,27 +25,7 @@ import {
 } from "lucide-react";
 import FileUpload from "./FileUpload";
 import { Persona, PersonaDialogProps } from "@/types";
-
-const defaultPersona: Persona = {
-  name: "",
-  category: "",
-  demographic: "",
-  lifestyles: "",
-  behavioral: "",
-  psychographic: "",
-  personaPrompt: "",
-  quote: "",
-  age: "",
-  gender: "",
-  location: "",
-  relationshipStatus: "",
-  title: "",
-  education: "",
-  description: "",
-  goals: [],
-  motivations: [],
-  documents: [],
-};
+import { blankPersona } from "@/lib/personas";
 
 const defaultGoals = [
   "Expand professional network",
@@ -65,22 +46,15 @@ export default function PersonaDialog({
   onClose,
   persona,
   onSave,
+  onRemove,
 }: PersonaDialogProps) {
-  // Use a key to force remount when persona changes
-  const personaKey = persona ? persona.name || "edit" : "new";
-
-  // Compute initial form data based on persona
-  const initialFormData = useMemo(() => {
-    return persona ? { ...persona } : { ...defaultPersona };
-  }, [persona]);
-
-  const [formData, setFormData] = useState<Persona>(initialFormData);
+  // The parent remounts this component (via key) for each open, so the
+  // initial state is enough and no effect is needed to resync the form.
+  const [formData, setFormData] = useState<Persona>(() =>
+    persona ? { ...persona } : blankPersona()
+  );
   const [activeTab, setActiveTab] = useState<"detail" | "chat">("detail");
-
-  // Update form data when persona changes (using key to avoid cascading renders)
-  useEffect(() => {
-    setFormData(initialFormData);
-  }, [initialFormData]);
+  const canSave = formData.name.trim() !== "";
 
   const handleInputChange = (field: keyof Persona, value: string) => {
     setFormData((prev) => ({ ...prev, [field]: value }));
@@ -105,8 +79,8 @@ export default function PersonaDialog({
   };
 
   const handleSave = () => {
-    onSave(formData);
-    onClose();
+    if (!canSave) return;
+    onSave({ ...formData, name: formData.name.trim() });
   };
 
   const handleDocumentsChange = (files: File[]) => {
@@ -114,12 +88,21 @@ export default function PersonaDialog({
   };
 
   return (
-    <Dialog open={isOpen} onOpenChange={onClose} key={personaKey}>
+    <Dialog
+      open={isOpen}
+      onOpenChange={(open) => {
+        if (!open) onClose();
+      }}
+    >
       <DialogContent className="w-[98vw] max-w-[98vw]! max-h-[95vh] overflow-y-auto p-8">
         <DialogHeader>
           <DialogTitle className="text-xl font-semibold">
             {persona ? "Edit Persona" : "Create New Audience"}
           </DialogTitle>
+          <DialogDescription>
+            Describe who this audience is so strategies and concepts can be
+            tailored to them.
+          </DialogDescription>
         </DialogHeader>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
@@ -215,10 +198,11 @@ export default function PersonaDialog({
             </div>
 
             {/* Remove Button */}
-            {persona && (
+            {persona?.id && (
               <Button
                 variant="outline"
                 className="text-red-600 border-red-300 cursor-pointer"
+                onClick={() => onRemove(persona.id)}
               >
                 Remove
               </Button>
@@ -251,171 +235,181 @@ export default function PersonaDialog({
               </button>
             </div>
 
-            {/* Persona Header */}
-            <div className="text-center">
-              <div className="w-20 h-20 bg-gray-200 rounded-full mx-auto mb-4 flex items-center justify-center">
-                <User className="h-8 w-8 text-gray-400" />
-              </div>
-              <Input
-                value={formData.name}
-                onChange={(e) => handleInputChange("name", e.target.value)}
-                placeholder="Persona Name"
-                className="text-center text-xl font-semibold border-none shadow-none"
-              />
-              <Textarea
-                value={formData.quote}
-                onChange={(e) => handleInputChange("quote", e.target.value)}
-                placeholder="I thrive on connecting with people and staying ahead of new ideas."
-                className="text-center text-gray-600 italic border-none shadow-none resize-none"
-                rows={2}
-              />
-            </div>
-
-            {/* Key Information */}
-            <Card>
-              <CardHeader>
-                <CardTitle className="text-sm font-medium">
-                  Key Information
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-3">
-                <div className="flex items-center gap-3">
-                  <User className="h-4 w-4 text-gray-400" />
-                  <Input
-                    value={formData.gender}
-                    onChange={(e) =>
-                      handleInputChange("gender", e.target.value)
-                    }
-                    placeholder="Gender"
-                    className="border-none shadow-none p-0"
-                  />
-                </div>
-                <div className="flex items-center gap-3">
-                  <Calendar className="h-4 w-4 text-gray-400" />
-                  <Input
-                    value={formData.age}
-                    onChange={(e) => handleInputChange("age", e.target.value)}
-                    placeholder="Age"
-                    className="border-none shadow-none p-0"
-                  />
-                </div>
-                <div className="flex items-center gap-3">
-                  <MapPin className="h-4 w-4 text-gray-400" />
-                  <Input
-                    value={formData.location}
-                    onChange={(e) =>
-                      handleInputChange("location", e.target.value)
-                    }
-                    placeholder="Location"
-                    className="border-none shadow-none p-0"
-                  />
-                </div>
-                <div className="flex items-center gap-3">
-                  <Link className="h-4 w-4 text-gray-400" />
-                  <Input
-                    value={formData.relationshipStatus}
-                    onChange={(e) =>
-                      handleInputChange("relationshipStatus", e.target.value)
-                    }
-                    placeholder="Relationship Status"
-                    className="border-none shadow-none p-0"
-                  />
-                </div>
-                <div className="flex items-center gap-3">
-                  <Briefcase className="h-4 w-4 text-gray-400" />
-                  <Input
-                    value={formData.title}
-                    onChange={(e) => handleInputChange("title", e.target.value)}
-                    placeholder="Title"
-                    className="border-none shadow-none p-0"
-                  />
-                </div>
-                <div className="flex items-center gap-3">
-                  <BookOpen className="h-4 w-4 text-gray-400" />
-                  <Input
-                    value={formData.education}
-                    onChange={(e) =>
-                      handleInputChange("education", e.target.value)
-                    }
-                    placeholder="Education"
-                    className="border-none shadow-none p-0"
-                  />
-                </div>
-              </CardContent>
-            </Card>
-
-            {/* Description */}
-            <div>
-              <label className="text-sm font-medium text-gray-900 mb-2 block">
-                Description
-              </label>
-              <Textarea
-                value={formData.description}
-                onChange={(e) =>
-                  handleInputChange("description", e.target.value)
-                }
-                placeholder="Detailed description of the persona..."
-                className="min-h-[120px]"
-              />
-            </div>
-
-            {/* Goals */}
-            <Card>
-              <CardHeader>
-                <CardTitle className="text-sm font-medium flex items-center gap-2">
-                  <Target className="h-4 w-4" />
-                  Goals
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-2">
-                {defaultGoals.map((goal) => (
-                  <div key={goal} className="flex items-center space-x-2">
-                    <Checkbox
-                      id={goal}
-                      checked={formData.goals.includes(goal)}
-                      onCheckedChange={() => handleGoalToggle(goal)}
-                    />
-                    <label
-                      htmlFor={goal}
-                      className="text-sm text-gray-700 cursor-pointer"
-                    >
-                      {goal}
-                    </label>
+            {activeTab === "chat" ? (
+              <p className="rounded-lg border border-dashed border-gray-300 p-6 text-center text-sm text-gray-600">
+                Live chat with this persona needs the AI back end, which is not
+                part of this front-end build.
+              </p>
+            ) : (
+              <>
+                {/* Persona Header */}
+                <div className="text-center">
+                  <div className="w-20 h-20 bg-gray-200 rounded-full mx-auto mb-4 flex items-center justify-center">
+                    <User className="h-8 w-8 text-gray-400" />
                   </div>
-                ))}
-              </CardContent>
-            </Card>
+                  <Input
+                    value={formData.name}
+                    onChange={(e) => handleInputChange("name", e.target.value)}
+                    placeholder="Persona Name"
+                    className="text-center text-xl font-semibold border-none shadow-none"
+                  />
+                  <Textarea
+                    value={formData.quote}
+                    onChange={(e) => handleInputChange("quote", e.target.value)}
+                    placeholder="I thrive on connecting with people and staying ahead of new ideas."
+                    className="text-center text-gray-600 italic border-none shadow-none resize-none"
+                    rows={2}
+                  />
+                </div>
 
-            {/* Motivations */}
-            <Card>
-              <CardHeader>
-                <CardTitle className="text-sm font-medium flex items-center gap-2">
-                  <Rocket className="h-4 w-4" />
-                  Motivations
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-2">
-                {defaultMotivations.map((motivation) => (
-                  <div key={motivation} className="flex items-center space-x-2">
-                    <Checkbox
-                      id={motivation}
-                      checked={formData.motivations.includes(motivation)}
-                      onCheckedChange={() => handleMotivationToggle(motivation)}
-                    />
-                    <label
-                      htmlFor={motivation}
-                      className="text-sm text-gray-700 cursor-pointer"
-                    >
-                      {motivation}
-                    </label>
-                  </div>
-                ))}
-              </CardContent>
-            </Card>
+                {/* Key Information */}
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="text-sm font-medium">
+                      Key Information
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-3">
+                    <div className="flex items-center gap-3">
+                      <User className="h-4 w-4 text-gray-400" />
+                      <Input
+                        value={formData.gender}
+                        onChange={(e) =>
+                          handleInputChange("gender", e.target.value)
+                        }
+                        placeholder="Gender"
+                        className="border-none shadow-none p-0"
+                      />
+                    </div>
+                    <div className="flex items-center gap-3">
+                      <Calendar className="h-4 w-4 text-gray-400" />
+                      <Input
+                        value={formData.age}
+                        onChange={(e) => handleInputChange("age", e.target.value)}
+                        placeholder="Age"
+                        className="border-none shadow-none p-0"
+                      />
+                    </div>
+                    <div className="flex items-center gap-3">
+                      <MapPin className="h-4 w-4 text-gray-400" />
+                      <Input
+                        value={formData.location}
+                        onChange={(e) =>
+                          handleInputChange("location", e.target.value)
+                        }
+                        placeholder="Location"
+                        className="border-none shadow-none p-0"
+                      />
+                    </div>
+                    <div className="flex items-center gap-3">
+                      <Link className="h-4 w-4 text-gray-400" />
+                      <Input
+                        value={formData.relationshipStatus}
+                        onChange={(e) =>
+                          handleInputChange("relationshipStatus", e.target.value)
+                        }
+                        placeholder="Relationship Status"
+                        className="border-none shadow-none p-0"
+                      />
+                    </div>
+                    <div className="flex items-center gap-3">
+                      <Briefcase className="h-4 w-4 text-gray-400" />
+                      <Input
+                        value={formData.title}
+                        onChange={(e) => handleInputChange("title", e.target.value)}
+                        placeholder="Title"
+                        className="border-none shadow-none p-0"
+                      />
+                    </div>
+                    <div className="flex items-center gap-3">
+                      <BookOpen className="h-4 w-4 text-gray-400" />
+                      <Input
+                        value={formData.education}
+                        onChange={(e) =>
+                          handleInputChange("education", e.target.value)
+                        }
+                        placeholder="Education"
+                        className="border-none shadow-none p-0"
+                      />
+                    </div>
+                  </CardContent>
+                </Card>
+
+                {/* Description */}
+                <div>
+                  <label className="text-sm font-medium text-gray-900 mb-2 block">
+                    Description
+                  </label>
+                  <Textarea
+                    value={formData.description}
+                    onChange={(e) =>
+                      handleInputChange("description", e.target.value)
+                    }
+                    placeholder="Detailed description of the persona..."
+                    className="min-h-[120px]"
+                  />
+                </div>
+
+                {/* Goals */}
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="text-sm font-medium flex items-center gap-2">
+                      <Target className="h-4 w-4" />
+                      Goals
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-2">
+                    {defaultGoals.map((goal) => (
+                      <div key={goal} className="flex items-center space-x-2">
+                        <Checkbox
+                          id={goal}
+                          checked={formData.goals.includes(goal)}
+                          onCheckedChange={() => handleGoalToggle(goal)}
+                        />
+                        <label
+                          htmlFor={goal}
+                          className="text-sm text-gray-700 cursor-pointer"
+                        >
+                          {goal}
+                        </label>
+                      </div>
+                    ))}
+                  </CardContent>
+                </Card>
+
+                {/* Motivations */}
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="text-sm font-medium flex items-center gap-2">
+                      <Rocket className="h-4 w-4" />
+                      Motivations
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-2">
+                    {defaultMotivations.map((motivation) => (
+                      <div key={motivation} className="flex items-center space-x-2">
+                        <Checkbox
+                          id={motivation}
+                          checked={formData.motivations.includes(motivation)}
+                          onCheckedChange={() => handleMotivationToggle(motivation)}
+                        />
+                        <label
+                          htmlFor={motivation}
+                          className="text-sm text-gray-700 cursor-pointer"
+                        >
+                          {motivation}
+                        </label>
+                      </div>
+                    ))}
+                  </CardContent>
+                </Card>
+              </>
+            )}
 
             {/* Save Button */}
             <Button
               onClick={handleSave}
+              disabled={!canSave}
               variant="brand"
               className="w-full cursor-pointer"
             >

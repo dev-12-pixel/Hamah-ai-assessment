@@ -7,7 +7,10 @@ interface ContentRendererProps {
   activeSection: string;
   uploadedFiles: File[];
   onFilesChange: (files: File[]) => void;
-  onPersonaEdit: (persona: Persona) => void;
+  personas: Persona[];
+  selectedPersonaIds: string[];
+  onPersonaToggle: (id: string) => void;
+  onPersonaEdit: (persona: Persona | null) => void;
 }
 
 const SUMMARY_CARDS: Record<string, { title: string; body: string }> = {
@@ -49,6 +52,9 @@ export default function ContentRenderer({
   activeSection,
   uploadedFiles,
   onFilesChange,
+  personas,
+  selectedPersonaIds,
+  onPersonaToggle,
   onPersonaEdit,
 }: ContentRendererProps) {
   const summary = SUMMARY_CARDS[activeSection];
@@ -320,7 +326,10 @@ export default function ContentRenderer({
             </CardHeader>
             <CardContent className="pt-2">
               <TargetAudienceDropdown
-                onPersonaEdit={(persona) => onPersonaEdit(persona!)}
+                personas={personas}
+                selectedIds={selectedPersonaIds}
+                onToggle={onPersonaToggle}
+                onPersonaEdit={onPersonaEdit}
               />
             </CardContent>
           </Card>

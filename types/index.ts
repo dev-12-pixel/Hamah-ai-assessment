@@ -1,5 +1,6 @@
 export interface Persona {
-  id?: string;
+  /** Empty until the persona has been saved once. */
+  id: string;
   name: string;
   category: string;
   demographic: string;
@@ -26,4 +27,5 @@ export interface PersonaDialogProps {
   onClose: () => void;
   persona: Persona | null;
   onSave: (persona: Persona) => void;
+  onRemove: (id: string) => void;
 }

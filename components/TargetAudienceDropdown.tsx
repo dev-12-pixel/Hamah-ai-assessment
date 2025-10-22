@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -12,74 +11,22 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Edit, ChevronDown, Plus } from "lucide-react";
 import { Persona } from "@/types";
 
-interface PersonaItem {
-  id: string;
-  name: string;
-  category: string;
-  selected: boolean;
-}
-
 interface TargetAudienceDropdownProps {
+  personas: Persona[];
+  selectedIds: string[];
+  onToggle: (id: string) => void;
   onPersonaEdit: (persona: Persona | null) => void;
 }
 
 export default function TargetAudienceDropdown({
+  personas,
+  selectedIds,
+  onToggle,
   onPersonaEdit,
 }: TargetAudienceDropdownProps) {
-  const [personas, setPersonas] = useState<PersonaItem[]>([
-    { id: "1", name: "Solo Living", category: "Solo Living", selected: false },
-    {
-      id: "2",
-      name: "Entrepreneur",
-      category: "Entrepreneur",
-      selected: false,
-    },
-    { id: "3", name: "Designer", category: "Designer", selected: false },
-    { id: "4", name: "Developer", category: "Developer", selected: false },
-    { id: "5", name: "Marketer", category: "Marketer", selected: false },
-  ]);
+  const isSelected = (persona: Persona) => selectedIds.includes(persona.id);
 
-  const handlePersonaToggle = (personaId: string) => {
-    setPersonas((prev) =>
-      prev.map((persona) =>
-        persona.id === personaId
-          ? { ...persona, selected: !persona.selected }
-          : persona
-      )
-    );
-  };
-
-  const handleEditPersona = (persona: PersonaItem) => {
-    // Convert PersonaItem to Persona for editing
-    const personaForEdit: Persona = {
-      id: persona.id,
-      name: persona.name,
-      category: persona.category,
-      demographic: "",
-      lifestyles: "",
-      behavioral: "",
-      psychographic: "",
-      personaPrompt: "",
-      quote: "",
-      age: "",
-      gender: "",
-      location: "",
-      relationshipStatus: "",
-      title: "",
-      education: "",
-      description: "",
-      goals: [],
-      motivations: [],
-      documents: [],
-    };
-    onPersonaEdit(personaForEdit);
-  };
-
-  const handleCreateNew = () => {
-    onPersonaEdit(null);
-  };
-
-  const selectedCount = personas.filter((p) => p.selected).length;
+  const selectedCount = personas.filter(isSelected).length;
 
   return (
     <div className="space-y-4">
@@ -103,7 +50,7 @@ export default function TargetAudienceDropdown({
           sideOffset={4}
         >
           <DropdownMenuItem
-            onClick={handleCreateNew}
+            onClick={() => onPersonaEdit(null)}
             className="flex items-center gap-2  font-medium"
           >
             <Plus className="h-4 w-4" />
@@ -118,8 +65,8 @@ export default function TargetAudienceDropdown({
               <div className="flex items-center gap-3">
                 <Checkbox
                   id={persona.id}
-                  checked={persona.selected}
-                  onCheckedChange={() => handlePersonaToggle(persona.id)}
+                  checked={isSelected(persona)}
+                  onCheckedChange={() => onToggle(persona.id)}
                 />
                 <label
                   htmlFor={persona.id}
@@ -131,7 +78,7 @@ export default function TargetAudienceDropdown({
               <Button
                 variant="ghost"
                 size="sm"
-                onClick={() => handleEditPersona(persona)}
+                onClick={() => onPersonaEdit(persona)}
                 className="h-6 w-6 p-0 text-gray-400 hover:text-gray-600 cursor-pointer"
               >
                 <Edit className="h-3 w-3" />
@@ -146,7 +93,7 @@ export default function TargetAudienceDropdown({
         <div className="space-y-2">
           <div className="flex flex-wrap gap-2">
             {personas
-              .filter((p) => p.selected)
+              .filter(isSelected)
               .map((persona) => (
                 <div
                   key={persona.id}
@@ -156,7 +103,7 @@ export default function TargetAudienceDropdown({
                   <Button
                     variant="ghost"
                     size="sm"
-                    onClick={() => handlePersonaToggle(persona.id)}
+                    onClick={() => onToggle(persona.id)}
                     className="h-4 w-4 p-0 text-blue-500 hover:text-blue-700 cursor-pointer"
                   >
                     ×

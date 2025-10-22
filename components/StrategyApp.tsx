@@ -8,6 +8,7 @@ import SectionNavigation from "./SectionNavigation";
 import ContentRenderer from "./ContentRenderer";
 import PersonaDialog from "./PersonaDialog";
 import { Persona } from "@/types";
+import { SEED_PERSONAS, removePersona, savePersona } from "@/lib/personas";
 import {
   FIRST_SECTION,
   findSection,
@@ -18,8 +19,11 @@ import {
 export default function StrategyApp() {
   const [activeSection, setActiveSection] = useState(FIRST_SECTION);
   const [uploadedFiles, setUploadedFiles] = useState<File[]>([]);
+  const [personas, setPersonas] = useState<Persona[]>(SEED_PERSONAS);
+  const [selectedPersonaIds, setSelectedPersonaIds] = useState<string[]>([]);
   const [isPersonaDialogOpen, setIsPersonaDialogOpen] = useState(false);
   const [editingPersona, setEditingPersona] = useState<Persona | null>(null);
+  const [personaDialogKey, setPersonaDialogKey] = useState(0);
   const [showSmartTip, setShowSmartTip] = useState(true);
   const [completedSections, setCompletedSections] = useState<string[]>([]);
 
@@ -38,21 +42,34 @@ export default function StrategyApp() {
     setActiveSection(nextSection(activeSection));
   };
 
-  const handlePersonaEdit = (persona: Persona) => {
+  const openPersonaDialog = (persona: Persona | null) => {
     setEditingPersona(persona);
+    setPersonaDialogKey((key) => key + 1);
     setIsPersonaDialogOpen(true);
   };
 
-  const handlePersonaSave = (personaData: Persona) => {
-    // Handle saving persona data
-    console.log("Saving persona:", personaData);
+  const closePersonaDialog = () => {
     setIsPersonaDialogOpen(false);
     setEditingPersona(null);
   };
 
-  const handlePersonaDialogClose = () => {
-    setIsPersonaDialogOpen(false);
-    setEditingPersona(null);
+  const handlePersonaSave = (persona: Persona) => {
+    setPersonas((current) =>
+      savePersona(current, persona, () => `persona-${Date.now()}`)
+    );
+    closePersonaDialog();
+  };
+
+  const handlePersonaRemove = (id: string) => {
+    setPersonas((current) => removePersona(current, id));
+    setSelectedPersonaIds((ids) => ids.filter((selected) => selected !== id));
+    closePersonaDialog();
+  };
+
+  const togglePersona = (id: string) => {
+    setSelectedPersonaIds((ids) =>
+      ids.includes(id) ? ids.filter((selected) => selected !== id) : [...ids, id]
+    );
   };
 
   const section = findSection(activeSection);
@@ -64,7 +81,7 @@ export default function StrategyApp() {
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-4">
             <h1 className="text-2xl font-bold text-gray-800">
-              Nike Concept 1st Try
+              NovaFlow Launch Campaign
             </h1>
             <Badge className="bg-red-500 hover:bg-red-500 text-white px-3 py-1 rounded-full text-xs font-medium">
               In Progress
@@ -152,7 +169,10 @@ export default function StrategyApp() {
               activeSection={activeSection}
               uploadedFiles={uploadedFiles}
               onFilesChange={setUploadedFiles}
-              onPersonaEdit={handlePersonaEdit}
+              personas={personas}
+              selectedPersonaIds={selectedPersonaIds}
+              onPersonaToggle={togglePersona}
+              onPersonaEdit={openPersonaDialog}
             />
 
             {/* In-panel Bottom Navigation */}
@@ -171,10 +191,12 @@ export default function StrategyApp() {
 
       {/* Persona Dialog */}
       <PersonaDialog
+        key={personaDialogKey}
         isOpen={isPersonaDialogOpen}
-        onClose={handlePersonaDialogClose}
+        onClose={closePersonaDialog}
         persona={editingPersona}
         onSave={handlePersonaSave}
+        onRemove={handlePersonaRemove}
       />
     </div>
   );

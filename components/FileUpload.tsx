@@ -10,6 +10,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Upload, X } from "lucide-react";
+import { ACCEPT_ATTRIBUTE, checkFiles, fileKey, mergeFiles } from "@/lib/files";
 
 interface FileUploadProps {
   onFilesChange: (files: File[]) => void;
@@ -23,56 +24,24 @@ export default function FileUpload({
   const [uploadError, setUploadError] = useState("");
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  const handleFileUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const files = event.target.files;
-    if (!files) return;
-
-    const validFiles: File[] = [];
-    const errors: string[] = [];
-
-    Array.from(files).forEach((file) => {
-      // Check file type
-      const allowedTypes = [
-        "application/pdf",
-        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", // .xlsx
-        "application/vnd.openxmlformats-officedocument.wordprocessingml.document", // .docx
-        "application/msword", // .doc
-      ];
-
-      if (!allowedTypes.includes(file.type)) {
-        errors.push(`${file.name}: Only PDF, XLSX, and WORD files are allowed`);
-        return;
-      }
-
-      // Check file size (5MB limit)
-      if (file.size > 5 * 1024 * 1024) {
-        errors.push(`${file.name}: File size must be less than 5MB`);
-        return;
-      }
-
-      validFiles.push(file);
-    });
-
-    if (errors.length > 0) {
-      setUploadError(errors.join(", "));
-    } else {
-      setUploadError("");
-      onFilesChange([...uploadedFiles, ...validFiles]);
+  const addFiles = (files: FileList | null) => {
+    if (!files || files.length === 0) return;
+    const { accepted, errors } = checkFiles(Array.from(files));
+    setUploadError(errors.join(", "));
+    if (accepted.length > 0) {
+      onFilesChange(mergeFiles(uploadedFiles, accepted));
     }
+  };
+
+  const handleFileUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
+    addFiles(event.target.files);
+    // Clear the input so choosing the same file again still fires onChange.
+    event.target.value = "";
   };
 
   const handleDrop = (event: React.DragEvent<HTMLDivElement>) => {
     event.preventDefault();
-    const files = event.dataTransfer.files;
-    if (files.length > 0) {
-      const input = fileInputRef.current;
-      if (input) {
-        input.files = files;
-        handleFileUpload({
-          target: { files },
-        } as React.ChangeEvent<HTMLInputElement>);
-      }
-    }
+    addFiles(event.dataTransfer.files);
   };
 
   const handleDragOver = (event: React.DragEvent<HTMLDivElement>) => {
@@ -106,7 +75,7 @@ export default function FileUpload({
             ref={fileInputRef}
             type="file"
             multiple
-            accept=".pdf,.xlsx,.docx,.doc"
+            accept={ACCEPT_ATTRIBUTE}
             onChange={handleFileUpload}
             className="hidden"
           />
@@ -130,7 +99,7 @@ export default function FileUpload({
             </h4>
             {uploadedFiles.map((file, index) => (
               <div
-                key={index}
+                key={fileKey(file)}
                 className="flex items-center justify-between bg-gray-50 p-2 rounded"
               >
                 <span className="text-sm text-gray-700">{file.name}</span>

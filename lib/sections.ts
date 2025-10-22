@@ -126,6 +126,7 @@ export const STEPS: Step[] = [
 export const SECTIONS: Section[] = STEPS.flatMap((step) => step.sections);
 
 export const FIRST_SECTION = SECTIONS[0].key;
+export const LAST_SECTION = SECTIONS[SECTIONS.length - 1].key;
 
 export function findSection(key: string): Section | undefined {
   return SECTIONS.find((section) => section.key === key);

@@ -2,7 +2,13 @@
 
 import { Button } from "@/components/ui/button";
 import { Download, Check } from "lucide-react";
-import { SECTIONS, STEPS, stepIdForSection } from "@/lib/sections";
+import {
+  FIRST_SECTION,
+  LAST_SECTION,
+  SECTIONS,
+  STEPS,
+  stepIdForSection,
+} from "@/lib/sections";
 
 interface SectionNavigationProps {
   activeSection: string;
@@ -38,7 +44,7 @@ export default function SectionNavigation({
                 <div>
                   <div className="text-xs text-gray-500">Client</div>
                   <div className="text-sm font-semibold text-gray-900">
-                    National Bank of Saudi Arabia
+                    TechNova Inc.
                   </div>
                 </div>
                 <div className="text-xs text-gray-500">Budget</div>
@@ -47,7 +53,7 @@ export default function SectionNavigation({
                 <div>
                   <div className="text-xs text-gray-500">Audience</div>
                   <div className="text-sm font-semibold text-gray-900">
-                    Saudi nationals aged 25-40, tech-savvy, urban
+                    IT decision makers at mid-to-large enterprises
                   </div>
                 </div>
                 <div className="text-sm font-semibold text-gray-900">$2M</div>
@@ -70,17 +76,21 @@ export default function SectionNavigation({
               </div>
               <div>
                 <div className="text-sm font-semibold text-gray-900 mb-1">
-                  Cultural Authenticity with Mo...
+                  Cultural Authenticity Strategy
                 </div>
                 <div className="text-xs text-gray-500">
-                  Position NBSA&apos;s digital platform as the perfect harmony
-                  betwe...
+                  Position NovaFlow as the harmony between tradition and
+                  innovation.
                 </div>
               </div>
               <div className="text-right">
-                <span className="text-xs text-purple-600 cursor-pointer">
+                <button
+                  type="button"
+                  className="text-xs text-purple-600 cursor-pointer hover:underline"
+                  onClick={() => onSectionChange("strategy-selection")}
+                >
                   Change Strategy
-                </span>
+                </button>
               </div>
             </div>
           );
@@ -97,13 +107,17 @@ export default function SectionNavigation({
                   Heritage Digital Club
                 </div>
                 <div className="text-xs text-gray-500">
-                  Dynamic banner series showcasing NBSA&apos;s mobile ap...
+                  Dynamic banner series showcasing NovaFlow&apos;s workflow insights.
                 </div>
               </div>
               <div className="text-right">
-                <span className="text-xs text-purple-600 cursor-pointer">
+                <button
+                  type="button"
+                  className="text-xs text-purple-600 cursor-pointer hover:underline"
+                  onClick={() => onSectionChange("concept-generation")}
+                >
                   Change Concept
-                </span>
+                </button>
               </div>
             </div>
           );
@@ -248,11 +262,12 @@ export default function SectionNavigation({
           variant="brandOutline"
           className="cursor-pointer"
           onClick={onBack}
+          disabled={activeSection === FIRST_SECTION}
         >
           Back
         </Button>
         <Button variant="brand" className="cursor-pointer" onClick={onNext}>
-          Next
+          {activeSection === LAST_SECTION ? "Finish" : "Next"}
         </Button>
       </div>
     );
