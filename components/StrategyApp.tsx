@@ -8,9 +8,15 @@ import SectionNavigation from "./SectionNavigation";
 import ContentRenderer from "./ContentRenderer";
 import PersonaDialog from "./PersonaDialog";
 import { Persona } from "@/types";
+import {
+  FIRST_SECTION,
+  findSection,
+  nextSection,
+  previousSection,
+} from "@/lib/sections";
 
 export default function StrategyApp() {
-  const [activeSection, setActiveSection] = useState("campaign-basics");
+  const [activeSection, setActiveSection] = useState(FIRST_SECTION);
   const [uploadedFiles, setUploadedFiles] = useState<File[]>([]);
   const [isPersonaDialogOpen, setIsPersonaDialogOpen] = useState(false);
   const [editingPersona, setEditingPersona] = useState<Persona | null>(null);
@@ -21,93 +27,15 @@ export default function StrategyApp() {
     setActiveSection(section);
   };
 
-  const getSectionTitle = (section: string) => {
-    const titles: { [key: string]: string } = {
-      "campaign-basics": "Campaign Basics",
-      "market-intelligence": "Market Intelligence",
-      "strategic-objectives": "Strategic Objectives",
-      "strategy-selection": "Strategy Selection",
-      "strategy-customization": "Strategy Customization",
-      "strategy-validation": "Strategy Validation",
-      "concept-generation": "Concept Generation",
-      "concept-refinement": "Concept Refinement",
-      "concept-finalization": "Concept Finalization",
-      "execution-planning": "Execution Planning",
-      "resource-allocation": "Resource Allocation",
-      "timeline-management": "Timeline Management",
-    };
-    return titles[section] || "Section";
-  };
-
-  const getSectionDescription = (section: string) => {
-    const descriptions: { [key: string]: string } = {
-      "campaign-basics":
-        "Provide essential info about client, product, and resources.",
-      "market-intelligence":
-        "Analyze market landscape, competitors, and target audience insights.",
-      "strategic-objectives":
-        "Define clear objectives, success metrics, and key performance indicators.",
-      "strategy-selection":
-        "Choose the most effective strategy from our AI-generated recommendations.",
-      "strategy-customization":
-        "Customize your selected strategy to match your specific requirements.",
-      "strategy-validation":
-        "Validate and refine your strategy before moving to concept development.",
-      "concept-generation":
-        "Generate creative concepts based on your validated strategy.",
-      "concept-refinement":
-        "Refine and improve your concepts through iterative feedback.",
-      "concept-finalization":
-        "Finalize your concepts and prepare them for execution planning.",
-      "execution-planning":
-        "Create detailed execution plans for your finalized concepts.",
-      "resource-allocation":
-        "Allocate resources and assign responsibilities for execution.",
-      "timeline-management":
-        "Set timelines and milestones for successful project delivery.",
-    };
-    return descriptions[section] || "Complete this section to move forward.";
-  };
-
-  // Define all sections in order
-  const allSections = [
-    // Step 1 - Brief
-    "campaign-basics",
-    "market-intelligence",
-    "strategic-objectives",
-    // Step 2 - Strategy
-    "strategy-selection",
-    "strategy-customization",
-    "strategy-validation",
-    // Step 3 - Concept
-    "concept-generation",
-    "concept-refinement",
-    "concept-finalization",
-    // Step 4 - Execution
-    "execution-planning",
-    "resource-allocation",
-    "timeline-management",
-  ];
-
   const handleBack = () => {
-    const currentIndex = allSections.indexOf(activeSection);
-    if (currentIndex > 0) {
-      setActiveSection(allSections[currentIndex - 1]);
-    }
+    setActiveSection(previousSection(activeSection));
   };
 
   const handleNext = () => {
-    const currentIndex = allSections.indexOf(activeSection);
-
-    // Mark current section as completed
     if (!completedSections.includes(activeSection)) {
       setCompletedSections([...completedSections, activeSection]);
     }
-
-    // Move to next section
-    if (currentIndex < allSections.length - 1) {
-      setActiveSection(allSections[currentIndex + 1]);
-    }
+    setActiveSection(nextSection(activeSection));
   };
 
   const handlePersonaEdit = (persona: Persona) => {
@@ -126,6 +54,8 @@ export default function StrategyApp() {
     setIsPersonaDialogOpen(false);
     setEditingPersona(null);
   };
+
+  const section = findSection(activeSection);
 
   return (
     <div className="min-h-screen bg-white">
@@ -200,10 +130,11 @@ export default function StrategyApp() {
               <div className="flex items-start justify-between">
                 <div>
                   <h2 className="text-3xl font-bold text-gray-900">
-                    {getSectionTitle(activeSection)}
+                    {section?.label ?? "Section"}
                   </h2>
                   <p className="text-gray-600 mt-2 text-base">
-                    {getSectionDescription(activeSection)}
+                    {section?.description ??
+                      "Complete this section to move forward."}
                   </p>
                 </div>
                 <SectionNavigation

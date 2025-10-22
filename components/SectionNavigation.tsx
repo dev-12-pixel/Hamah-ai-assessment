@@ -1,14 +1,8 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
-import {
-  Download,
-  Check,
-  FileText,
-  Target,
-  Lightbulb,
-  Rocket,
-} from "lucide-react";
+import { Download, Check } from "lucide-react";
+import { SECTIONS, STEPS, stepIdForSection } from "@/lib/sections";
 
 interface SectionNavigationProps {
   activeSection: string;
@@ -30,76 +24,8 @@ export default function SectionNavigation({
   if (variant === "sidebar") {
     const primaryColor = "#0B2242";
 
-    // Define all steps with their sub-items
-    const steps = [
-      {
-        id: 1,
-        title: "Brief",
-        icon: FileText,
-        description:
-          "The more details you provide, the more accurate your generated strategy will be.",
-        subItems: [
-          { key: "campaign-basics", label: "Campaign Basics" },
-          { key: "market-intelligence", label: "Market Intelligence" },
-          { key: "strategic-objectives", label: "Strategic Objectives" },
-        ],
-      },
-      {
-        id: 2,
-        title: "Strategy",
-        icon: Target,
-        description:
-          "We've designed strategies aligned with your objectives. Pick the one that feels right.",
-        subItems: [
-          { key: "strategy-selection", label: "Strategy Selection" },
-          { key: "strategy-customization", label: "Strategy Customization" },
-          { key: "strategy-validation", label: "Strategy Validation" },
-        ],
-      },
-      {
-        id: 3,
-        title: "Concept",
-        icon: Lightbulb,
-        description: "Concepts for your selected strategy",
-        subItems: [
-          { key: "concept-generation", label: "Concept Generation" },
-          { key: "concept-refinement", label: "Concept Refinement" },
-          { key: "concept-finalization", label: "Concept Finalization" },
-        ],
-      },
-      {
-        id: 4,
-        title: "Execution",
-        icon: Rocket,
-        description:
-          "Bring your strategy to life with detailed execution plans",
-        subItems: [
-          { key: "execution-planning", label: "Execution Planning" },
-          { key: "resource-allocation", label: "Resource Allocation" },
-          { key: "timeline-management", label: "Timeline Management" },
-        ],
-      },
-    ];
-
-    // Determine current step directly from the active section (so Back works predictably)
-    const step1Keys = steps[0].subItems.map((s) => s.key);
-    const step2Keys = steps[1].subItems.map((s) => s.key);
-    const step3Keys = steps[2].subItems.map((s) => s.key);
-    const step4Keys = steps[3].subItems.map((s) => s.key);
-
-    const getStepFromSection = (section: string) => {
-      if (step1Keys.includes(section)) return 1;
-      if (step2Keys.includes(section)) return 2;
-      if (step3Keys.includes(section)) return 3;
-      if (step4Keys.includes(section)) return 4;
-      return 1;
-    };
-
-    const currentStep = getStepFromSection(activeSection);
-    const totalSubItems = steps.reduce(
-      (sum, step) => sum + step.subItems.length,
-      0
-    );
+    const currentStep = stepIdForSection(activeSection);
+    const totalSubItems = SECTIONS.length;
     const progressPercent = (completedSections.length / totalSubItems) * 100;
 
     // Generate preview content for completed steps
@@ -208,7 +134,7 @@ export default function SectionNavigation({
         ></div>
 
         <div className="space-y-8">
-          {steps.map((step) => {
+          {STEPS.map((step) => {
             const isCurrentStep = step.id === currentStep;
             const isCompleted =
               step.id < currentStep ||
@@ -255,7 +181,7 @@ export default function SectionNavigation({
                     </p>
 
                     <div className="ml-5 space-y-3">
-                      {step.subItems.map((item) => {
+                      {step.sections.map((item) => {
                         const isActive = activeSection === item.key;
                         const isCompleted = completedSections.includes(
                           item.key

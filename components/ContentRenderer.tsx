@@ -10,12 +10,67 @@ interface ContentRendererProps {
   onPersonaEdit: (persona: Persona) => void;
 }
 
+const SUMMARY_CARDS: Record<string, { title: string; body: string }> = {
+  "strategy-customization": {
+    title: "Strategy Customization",
+    body: "Customize your selected strategy by adjusting key parameters, target audience segments, messaging tone, and campaign objectives to align with your specific business goals.",
+  },
+  "strategy-validation": {
+    title: "Strategy Validation",
+    body: "Validate your strategy through stakeholder review, market testing, and feasibility analysis to ensure it meets all requirements before proceeding to concept development.",
+  },
+  "concept-generation": {
+    title: "Concept Generation",
+    body: "Generate creative concepts based on your validated strategy. Our AI will create multiple concept variations for you to review and select from.",
+  },
+  "concept-refinement": {
+    title: "Concept Refinement",
+    body: "Refine and improve your selected concepts through iterative feedback, stakeholder input, and creative optimization to ensure they meet your brand standards.",
+  },
+  "concept-finalization": {
+    title: "Concept Finalization",
+    body: "Finalize your concepts and prepare them for execution planning. Ensure all creative elements are approved and ready for implementation.",
+  },
+  "execution-planning": {
+    title: "Execution Planning",
+    body: "Create detailed execution plans for your finalized concepts, including timelines, deliverables, and success metrics to ensure successful implementation.",
+  },
+  "resource-allocation": {
+    title: "Resource Allocation",
+    body: "Allocate resources and assign responsibilities for execution, including budget distribution, team assignments, and vendor management.",
+  },
+  "timeline-management": {
+    title: "Timeline Management",
+    body: "Set timelines and milestones for successful project delivery, including key checkpoints, review cycles, and launch dates.",
+  },
+};
+
 export default function ContentRenderer({
   activeSection,
   uploadedFiles,
   onFilesChange,
   onPersonaEdit,
 }: ContentRendererProps) {
+  const summary = SUMMARY_CARDS[activeSection];
+  if (summary) {
+    return (
+      <div className="space-y-4">
+        <Card className="border border-gray-200 bg-gray-50">
+          <CardHeader className="py-2">
+            <CardTitle className="text-lg font-semibold text-gray-900">
+              {summary.title}
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="pt-2">
+            <p className="text-gray-700 leading-relaxed text-sm">
+              {summary.body}
+            </p>
+          </CardContent>
+        </Card>
+      </div>
+    );
+  }
+
   switch (activeSection) {
     // Step 2 - Strategy sections
     case "strategy-selection":
@@ -55,167 +110,6 @@ export default function ContentRenderer({
                   </p>
                 </div>
               </div>
-            </CardContent>
-          </Card>
-        </div>
-      );
-
-    case "strategy-customization":
-      return (
-        <div className="space-y-4">
-          <Card className="border border-gray-200 bg-gray-50">
-            <CardHeader className="py-2">
-              <CardTitle className="text-lg font-semibold text-gray-900">
-                Strategy Customization
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="pt-2">
-              <p className="text-gray-700 leading-relaxed text-sm">
-                Customize your selected strategy by adjusting key parameters,
-                target audience segments, messaging tone, and campaign
-                objectives to align with your specific business goals.
-              </p>
-            </CardContent>
-          </Card>
-        </div>
-      );
-
-    case "strategy-validation":
-      return (
-        <div className="space-y-4">
-          <Card className="border border-gray-200 bg-gray-50">
-            <CardHeader className="py-2">
-              <CardTitle className="text-lg font-semibold text-gray-900">
-                Strategy Validation
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="pt-2">
-              <p className="text-gray-700 leading-relaxed text-sm">
-                Validate your strategy through stakeholder review, market
-                testing, and feasibility analysis to ensure it meets all
-                requirements before proceeding to concept development.
-              </p>
-            </CardContent>
-          </Card>
-        </div>
-      );
-
-    // Step 3 - Concept sections
-    case "concept-generation":
-      return (
-        <div className="space-y-4">
-          <Card className="border border-gray-200 bg-gray-50">
-            <CardHeader className="py-2">
-              <CardTitle className="text-lg font-semibold text-gray-900">
-                Concept Generation
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="pt-2">
-              <p className="text-gray-700 leading-relaxed text-sm">
-                Generate creative concepts based on your validated strategy. Our
-                AI will create multiple concept variations for you to review and
-                select from.
-              </p>
-            </CardContent>
-          </Card>
-        </div>
-      );
-
-    case "concept-refinement":
-      return (
-        <div className="space-y-4">
-          <Card className="border border-gray-200 bg-gray-50">
-            <CardHeader className="py-2">
-              <CardTitle className="text-lg font-semibold text-gray-900">
-                Concept Refinement
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="pt-2">
-              <p className="text-gray-700 leading-relaxed text-sm">
-                Refine and improve your selected concepts through iterative
-                feedback, stakeholder input, and creative optimization to ensure
-                they meet your brand standards.
-              </p>
-            </CardContent>
-          </Card>
-        </div>
-      );
-
-    case "concept-finalization":
-      return (
-        <div className="space-y-4">
-          <Card className="border border-gray-200 bg-gray-50">
-            <CardHeader className="py-2">
-              <CardTitle className="text-lg font-semibold text-gray-900">
-                Concept Finalization
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="pt-2">
-              <p className="text-gray-700 leading-relaxed text-sm">
-                Finalize your concepts and prepare them for execution planning.
-                Ensure all creative elements are approved and ready for
-                implementation.
-              </p>
-            </CardContent>
-          </Card>
-        </div>
-      );
-
-    // Step 4 - Execution sections
-    case "execution-planning":
-      return (
-        <div className="space-y-4">
-          <Card className="border border-gray-200 bg-gray-50">
-            <CardHeader className="py-2">
-              <CardTitle className="text-lg font-semibold text-gray-900">
-                Execution Planning
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="pt-2">
-              <p className="text-gray-700 leading-relaxed text-sm">
-                Create detailed execution plans for your finalized concepts,
-                including timelines, deliverables, and success metrics to ensure
-                successful implementation.
-              </p>
-            </CardContent>
-          </Card>
-        </div>
-      );
-
-    case "resource-allocation":
-      return (
-        <div className="space-y-4">
-          <Card className="border border-gray-200 bg-gray-50">
-            <CardHeader className="py-2">
-              <CardTitle className="text-lg font-semibold text-gray-900">
-                Resource Allocation
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="pt-2">
-              <p className="text-gray-700 leading-relaxed text-sm">
-                Allocate resources and assign responsibilities for execution,
-                including budget distribution, team assignments, and vendor
-                management.
-              </p>
-            </CardContent>
-          </Card>
-        </div>
-      );
-
-    case "timeline-management":
-      return (
-        <div className="space-y-6">
-          <Card className="border border-gray-200 bg-gray-50">
-            <CardHeader className="pb-3">
-              <CardTitle className="text-lg font-semibold text-gray-900">
-                Timeline Management
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="pt-0">
-              <p className="text-gray-700 leading-relaxed text-sm">
-                Set timelines and milestones for successful project delivery,
-                including key checkpoints, review cycles, and launch dates.
-              </p>
             </CardContent>
           </Card>
         </div>
